@@ -1,0 +1,21 @@
+Running benchmarks (takes ~30-60 s)...
+
+SORTING (ms)       n:     100      500     1000     2000     4000
+  Merge sort              0.14     0.89     1.96     4.27     9.20
+  Bubble sort             0.67    17.67    74.09   317.17  1039.16
+  Python sorted()         0.01     0.09     0.22     0.46     0.88
+
+KNAPSACK (ms)      n:      50      100      200      400      800
+  capacity=100            0.88     1.73     3.48     6.96    14.34
+  capacity=200            1.81     3.66     7.23    14.32    29.08
+
+DIJKSTRA (ms)      V:     100      500     1000     2500     5000
+  single source           0.06     0.44     0.96     3.72     9.75
+
+FULL PIPELINE (ms)
+  Dataset                            stops      sort  knapsack     route
+  Small (10 parcels, 12 nodes)           4      0.01      0.03      0.04
+  Medium (200 parcels, 300 nodes)       16      0.26      3.46      4.29
+  Large (2000 parcels, 1500 nodes)      16      3.81     36.97     34.49
+
+Saved chart -> outputs/runtime_charts.png

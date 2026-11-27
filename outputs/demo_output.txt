@@ -1,0 +1,99 @@
+======================================================================
+ MINI-COURIER PLANNER
+======================================================================
+Dataset : sample_data/small_city.json
+Graph   : 12 nodes, 20 roads
+Parcels : 10   Van capacity: 20 kg   Depot: Depot
+
+INPUT PARCELS (unsorted)
+  ID    Dest  Wt(kg)  Prio  Deadline(h) Value 
+  P001  1     5       3     8           76    
+  P002  2     3       5     2           122   
+  P003  4     7       2     24          40    
+  P004  5     4       4     4           100   
+  P005  7     6       1     48          20    
+  P006  8     2       5     3           121   
+  P007  9     8       3     12          72    
+  P008  10    5       2     36          40    
+  P009  11    3       4     6           98    
+  P010  4     4       3     10          74    
+
+----------------------------------------------------------------------
+ TRIP 1
+----------------------------------------------------------------------
+
+PHASE 2a - Parcels sorted by deadline (Merge Sort)
+  ID    Dest  Wt(kg)  Prio  Deadline(h) Value 
+  P002  2     3       5     2           122   
+  P006  8     2       5     3           121   
+  P004  5     4       4     4           100   
+  P009  11    3       4     6           98    
+  P001  1     5       3     8           76    
+  P010  4     4       3     10          74    
+  P007  9     8       3     12          72    
+  P003  4     7       2     24          40    
+  P008  10    5       2     36          40    
+  P005  7     6       1     48          20    
+
+  DP table (rows = parcels considered, cols = capacity 0..20):
+       cap   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+      none   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+      P002   0   0   0 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122
+      P006   0   0 121 122 122 243 243 243 243 243 243 243 243 243 243 243 243 243 243 243 243
+      P004   0   0 121 122 122 243 243 243 243 343 343 343 343 343 343 343 343 343 343 343 343
+      P009   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 441 441 441 441 441
+      P001   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 441 517 517 517 517
+      P010   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 515 517 517 517 517
+      P007   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 515 517 517 517 517
+      P003   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 515 517 517 517 517
+      P008   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 515 517 517 517 517
+      P005   0   0 121 122 122 243 243 243 341 343 343 343 441 441 441 441 515 517 517 517 517
+
+PHASE 2b - Parcels loaded (DP optimum value = 517, load = 17/20 kg)
+  ID    Dest  Wt(kg)  Prio  Deadline(h) Value 
+  P002  2     3       5     2           122   
+  P006  8     2       5     3           121   
+  P004  5     4       4     4           100   
+  P009  11    3       4     6           98    
+  P001  1     5       3     8           76    
+
+PHASE 3 - Delivery stop order (Nearest-Neighbour TSP):
+  Depot -> Customer A -> Customer B -> Customer D -> Customer F -> Customer I -> Depot
+  Full road path (via Dijkstra):
+  0 -> 1 -> 2 -> 4 -> 5 -> 8 -> 11 -> 8 -> 6 -> 0
+  Total route length: 32.5 km
+
+----------------------------------------------------------------------
+ TRIP 2
+----------------------------------------------------------------------
+
+PHASE 2b - Parcels loaded (DP optimum value = 186, load = 19/20 kg)
+  ID    Dest  Wt(kg)  Prio  Deadline(h) Value 
+  P010  4     4       3     10          74    
+  P007  9     8       3     12          72    
+  P003  4     7       2     24          40    
+
+PHASE 3 - Delivery stop order (Nearest-Neighbour TSP):
+  Depot -> Customer C -> Customer G -> Depot
+  Full road path (via Dijkstra):
+  0 -> 3 -> 4 -> 5 -> 8 -> 9 -> 6 -> 0
+  Total route length: 24.0 km
+
+----------------------------------------------------------------------
+ TRIP 3
+----------------------------------------------------------------------
+
+PHASE 2b - Parcels loaded (DP optimum value = 60, load = 11/20 kg)
+  ID    Dest  Wt(kg)  Prio  Deadline(h) Value 
+  P008  10    5       2     36          40    
+  P005  7     6       1     48          20    
+
+PHASE 3 - Delivery stop order (Nearest-Neighbour TSP):
+  Depot -> Customer E -> Customer H -> Depot
+  Full road path (via Dijkstra):
+  0 -> 3 -> 4 -> 7 -> 10 -> 7 -> 4 -> 3 -> 0
+  Total route length: 24.0 km
+
+======================================================================
+ SUMMARY: 3 trip(s), 10 parcels, 80.5 km total
+======================================================================

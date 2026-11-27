@@ -1,0 +1,8 @@
+PASS sorting: merge sort & bubble sort match Python's sorted() on 5 sizes
+PASS sorting: merge sort is stable
+PASS knapsack: DP optimum == brute force on 20 random instances (n=10)
+PASS dijkstra: matches Bellman-Ford on 10 random graphs (V=40)
+PASS tsp: NN route is valid; vs brute-force optimum (7 stops, 15 graphs): avg ratio 1.079, worst 1.173
+PASS route: every hop is a real road and path length == reported km
+
+All tests passed.
